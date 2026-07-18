@@ -1,17 +1,30 @@
 {
   "expo": {
-    "name": "starter-kit-expo",
-    "slug": "starter-kit-expo",
-    "version": "1.0.0",
+    "name": "AI Photobooth",
+    "slug": "ai-photobooth",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "starterkitexpo",
+    "scheme": "aiphotobooth",
     "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
     "android": {
+      "package": "com.aiphotobooth.app",
+      "versionCode": 2,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
-      }
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -23,11 +36,52 @@
       "expo-web-browser",
       "expo-font",
       "@react-native-community/datetimepicker",
-      "expo-splash-screen",
-      "expo-status-bar"
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#1A1513",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 160,
+          "resizeMode": "contain",
+          "dark": {
+            "backgroundColor": "#1A1513",
+            "image": "./assets/images/splash-icon.png",
+            "imageWidth": 160
+          }
+        }
+      ],
+      [
+        "react-native-vision-camera",
+        {
+          "cameraPermissionText": "AI Photobooth cần quyền Camera để chụp ảnh.",
+          "enableMicrophonePermission": false,
+          "enableCodeScanner": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Cho phép AI Photobooth truy cập ảnh của bạn.",
+          "savePhotosPermission": "Cho phép AI Photobooth lưu ảnh vào thư viện.",
+          "isAccessMediaLocationEnabled": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Cho phép AI Photobooth chọn ảnh từ thư viện của bạn."
+        }
+      ],
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "ios": {
+      "infoPlist": {
+        "NSCameraUsageDescription": "AI Photobooth cần quyền Camera để chụp ảnh."
+      },
+      "bundleIdentifier": "com.aiphotobooth.app"
     }
   }
 }

@@ -6,6 +6,7 @@ import { styled } from 'nativewind';
 
 
 const StyledActivityIndicator = styled(ActivityIndicator, {
+  // @ts-expect-error nativewind v5 preview: `nativeStyleToProp` config typing gap (upstream)
   className: { target: 'style', nativeStyleToProp: { color: true } },
 });
 const spinnerStyle = tva({});

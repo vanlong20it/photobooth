@@ -9,7 +9,9 @@ dist/
 web-build/
 expo-env.d.ts
 
-# Native
+# Native (sinh bởi prebuild — app.json là nguồn cấu hình, không commit)
+/android
+/ios
 .kotlin/
 *.orig.*
 *.jks
